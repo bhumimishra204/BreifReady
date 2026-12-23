@@ -2,26 +2,26 @@
 "use client";
 
 import { useState } from "react";
-
 import Header from "@/components/Header";
 import RequestInput from "@/components/RequestInput";
 import RequirementsDashboard from "@/components/RequirementsDashboard";
 import ProjectBrief from "@/components/ProjectBrief";
-
+import SmartReview from "@/components/SmartReview";
 import { analyzeRequest } from "@/lib/analyzer";
+import { verifyAnalysis } from "@/lib/verification";
 import type { AnalysisResult } from "@/types/requirement";
 
 export default function Home() {
   const [result, setResult] =
     useState<AnalysisResult | null>(null);
 
-  const [analysisVersion, setAnalysisVersion] =
-    useState(0);
+  const [version, setVersion] = useState(0);
+  const [briefVersion, setBriefVersion] = useState(0);
 
   const handleAnalyse = (request: string) => {
-    const analysis = analyzeRequest(request);
-    setResult(analysis);
-    setAnalysisVersion((previous) => previous + 1);
+    setResult(verifyAnalysis(analyzeRequest(request)));
+    setVersion((v) => v + 1);
+    setBriefVersion((v) => v + 1);
   };
 
   return (
@@ -34,8 +34,8 @@ export default function Home() {
         </h2>
 
         <p className="mt-4 text-lg text-slate-500">
-          Transform vague client requests into clear,
-          actionable project requirements.
+          Transform vague client requests into
+          evidence-grounded project requirements.
         </p>
 
         <RequestInput onAnalyse={handleAnalyse} />
@@ -43,12 +43,21 @@ export default function Home() {
         {result && (
           <>
             <RequirementsDashboard
-              key={`dashboard-${analysisVersion}`}
+              key={`dashboard-${version}`}
               result={result}
             />
 
+            <SmartReview
+              key={`review-${version}`}
+              result={result}
+              onUpdate={(updated) => {
+                setResult(updated);
+                setBriefVersion((v) => v + 1);
+              }}
+            />
+
             <ProjectBrief
-              key={`brief-${analysisVersion}`}
+              key={`brief-${briefVersion}`}
               result={result}
             />
           </>
