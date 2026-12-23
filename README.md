@@ -1,41 +1,75 @@
-<<<<<<< HEAD
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+# BriefReady — No Quote, No Claim
 
-First, run the development server:
+## CodeWarrior National Hackathon
 
-```bash
+Developer: Bhumi Mishra
+
+## Problem
+
+Freelancers receive vague client requests that lead
+to misunderstandings, unclear scope, missed deadlines
+and project disputes.
+
+## Solution
+
+BriefReady transforms unstructured client requests
+into evidence-grounded project requirements and
+editable project briefs.
+
+## Features
+
+- Confirmed, Unclear and Missing classifications
+- Deterministic exact-quote verification
+- Numbered source statements
+- Proof Trace and preliminary Coverage Map
+- Impact-ranked clarification questions
+- Project Readiness Gate
+- Client reply review
+- Before-and-after requirement comparisons
+- Approval-based updates and change log
+- Editable project brief
+- Clipboard and text-file export
+
+## Technology Stack
+
+- Next.js
+- TypeScript
+- React
+- Tailwind CSS
+- Lucide React
+- Rule-based requirement extraction
+
+## Run Locally
+
+npm install
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Core Principle
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+No Quote, No Claim.
 
-## Learn More
+Extracted claims must have supporting source evidence.
+Unresolved requirements require client clarification.
 
-To learn more about Next.js, take a look at the following resources:
+## Current Limitations
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This prototype uses rule-based extraction.
+Exact quote matching verifies source presence,
+not semantic correctness.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Priority scores are heuristic.
+Client reply conflict detection is preliminary.
+Data is stored temporarily in browser memory.
 
-## Deploy on Vercel
+LLM integration, comprehensive automated testing
+and user validation are planned improvements.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Developer
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-=======
-# BreifReady
-AI-powered project requirement analysis and verification platform
->>>>>>> 04ca5f77d4f9fe0c458f97cf18f36a7ff9843403
+Bhumi Mishra
+
+Built for CodeWarrior National Hackathon.
