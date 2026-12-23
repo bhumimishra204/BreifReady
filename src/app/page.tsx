@@ -9,13 +9,9 @@ import RequirementsDashboard from "@/components/RequirementsDashboard";
 import ProjectBrief from "@/components/ProjectBrief";
 
 import { analyzeRequest } from "@/lib/analyzer";
-
-import type {
-  AnalysisResult,
-} from "@/types/requirement";
+import type { AnalysisResult } from "@/types/requirement";
 
 export default function Home() {
-
   const [result, setResult] =
     useState<AnalysisResult | null>(null);
 
@@ -24,19 +20,15 @@ export default function Home() {
 
   const handleAnalyse = (request: string) => {
     const analysis = analyzeRequest(request);
-
     setResult(analysis);
-
     setAnalysisVersion((previous) => previous + 1);
   };
 
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
-
       <Header />
 
       <section className="mx-auto max-w-5xl px-6 py-12">
-
         <h2 className="text-4xl font-bold tracking-tight">
           Clarify before you commit.
         </h2>
@@ -61,9 +53,7 @@ export default function Home() {
             />
           </>
         )}
-
       </section>
-
     </main>
   );
 }
