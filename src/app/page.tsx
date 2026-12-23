@@ -6,6 +6,7 @@ import { useState } from "react";
 import Header from "@/components/Header";
 import RequestInput from "@/components/RequestInput";
 import RequirementsDashboard from "@/components/RequirementsDashboard";
+import ProjectBrief from "@/components/ProjectBrief";
 
 import { analyzeRequest } from "@/lib/analyzer";
 
@@ -18,9 +19,15 @@ export default function Home() {
   const [result, setResult] =
     useState<AnalysisResult | null>(null);
 
+  const [analysisVersion, setAnalysisVersion] =
+    useState(0);
+
   const handleAnalyse = (request: string) => {
     const analysis = analyzeRequest(request);
+
     setResult(analysis);
+
+    setAnalysisVersion((previous) => previous + 1);
   };
 
   return (
@@ -42,10 +49,17 @@ export default function Home() {
         <RequestInput onAnalyse={handleAnalyse} />
 
         {result && (
-          <RequirementsDashboard
-            key={result.originalRequest}
-            result={result}
-          />
+          <>
+            <RequirementsDashboard
+              key={`dashboard-${analysisVersion}`}
+              result={result}
+            />
+
+            <ProjectBrief
+              key={`brief-${analysisVersion}`}
+              result={result}
+            />
+          </>
         )}
 
       </section>
